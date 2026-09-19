@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact - Meridian</title>
+<meta name="description" content="Request a consultation with Meridian. Tell us about the project and where things stand - we'll follow up within a few days.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="wordmark">Meridian</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="projects.html" class="nav-link">Projects</a></li>
+        <li><a href="studio.html" class="nav-link">Studio</a></li>
+        <li><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn btn-secondary nav-cta">Request a consultation</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <button class="mobile-menu-close" id="menu-close" type="button" aria-label="Close menu">&times;</button>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="projects.html" class="nav-link">Projects</a></li>
+      <li><a href="studio.html" class="nav-link">Studio</a></li>
+      <li><a href="contact.html" class="nav-link is-active" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="contact.html" class="btn btn-primary">Request a consultation</a>
+</div>
+
+<main id="main">
+
+  <section class="section" style="padding-top:calc(var(--space-lg) + 24px);">
+    <div class="wrap">
+
+      <div class="section-header" data-reveal>
+        <h1 class="type-headline">Request a consultation</h1>
+        <p class="type-body measure" style="margin-top:16px;">Tell us about the project and where things stand. We'll follow up within a few days to set a time to talk. The first call is free, and it comes before any conversation about price.</p>
+      </div>
+
+      <div id="consultation-form-wrap" data-reveal>
+        <!--
+          Static site, no backend: this form only manages its own UI state
+          on submit (see script.js). In production it would POST to a
+          serverless function or a form service (e.g. Formspree) - no
+          network call is simulated here.
+        -->
+        <form id="consultation-form" class="contact-form" novalidate>
+
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required autocomplete="name" placeholder=" ">
+            <span class="field-error">Please enter your name.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="project-type">Project type</label>
+            <select id="project-type" name="project-type" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+            </select>
+            <span class="field-helper">Residential or boutique commercial/hospitality.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" autocomplete="address-level2" placeholder=" ">
+            <span class="field-helper">City or region is enough for now.</span>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required placeholder=" "></textarea>
+            <span class="field-helper">Tell us about the site and where things stand.</span>
+            <span class="field-error">Please add a few words about the project.</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary form-submit">Request a consultation</button>
+
+        </form>
+      </div>
+
+      <div id="consultation-confirmation" class="form-confirmation" role="status" tabindex="-1" hidden>
+        <p class="type-headline">We'll be in touch within a few days.</p>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer is-minimal">
+  <div class="wrap">
+    <a href="index.html" class="wordmark">Meridian</a>
+    <p class="footer-disclaimer" style="margin-top:16px;">Fictional studio. A front-end and design portfolio case study.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="script.js"></script>
+</body>
+</html>

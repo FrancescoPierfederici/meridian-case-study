@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian — Wireframe (Fase 5, low-fi) — GATE approvazione</title>
+<style>
+  :root{
+    --ink:#222;
+    --muted:#767676;
+    --line:#9a9a9a;
+    --box:#f0f0ee;
+    --boxAlt:#e6e6e2;
+    --note:#fff6d8;
+    --noteBorder:#c9b45a;
+    --cta:#d8d3c8;
+    --ctaBorder:#7a7264;
+    --bg:#f7f7f5;
+    --frame:#ffffff;
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    padding-bottom:80px;
+  }
+  header.topbar{
+    position:sticky; top:0; z-index:50;
+    background:#1c1c1a; color:#f2f2ee;
+    padding:14px 20px;
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;
+    border-bottom:3px solid #d8d3c8;
+  }
+  header.topbar h1{ font-size:15px; margin:0; letter-spacing:0.02em; }
+  header.topbar .gate{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em;
+    background:#5a4a2c; color:#fff6d8; padding:4px 10px; border-radius:2px;
+    border:1px solid #c9b45a;
+  }
+  .intro{
+    max-width:900px; margin:22px auto 10px; padding:0 20px; font-size:13.5px; color:var(--muted); line-height:1.55;
+  }
+  .intro strong{ color:var(--ink); }
+  .legend{
+    max-width:900px; margin:14px auto 24px; padding:12px 20px;
+    display:flex; flex-wrap:wrap; gap:16px; font-size:11.5px; color:var(--muted);
+    border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+  }
+  .legend span{ display:inline-flex; align-items:center; gap:6px; }
+  .legend .sw{ width:14px; height:14px; display:inline-block; border:1px dashed var(--line); background:var(--box); }
+  .legend .sw.note{ background:var(--note); border-color:var(--noteBorder); }
+  .legend .sw.cta{ background:var(--cta); border:1px solid var(--ctaBorder); }
+
+  .tabs{
+    max-width:1400px; margin:0 auto; padding:0 20px;
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .tabs button{
+    font-family:inherit; font-size:13px; letter-spacing:0.03em; text-transform:uppercase;
+    padding:10px 18px; background:#fff; border:1px solid var(--line); cursor:pointer; color:var(--ink);
+  }
+  .tabs button.active{ background:#1c1c1a; color:#fff; border-color:#1c1c1a; }
+
+  .page{ display:none; max-width:1400px; margin:0 auto; padding:24px 20px 60px; }
+  .page.active{ display:block; }
+  .page h2{ font-size:20px; margin:0 0 4px; }
+  .page .page-sub{ font-size:12.5px; color:var(--muted); margin:0 0 20px; }
+
+  .viewport-row{ display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  .viewport-col{ display:flex; flex-direction:column; gap:8px; }
+  .viewport-col .vp-label{
+    font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); font-weight:600;
+  }
+  .frame{
+    background:var(--frame); border:2px solid var(--ink); overflow:hidden;
+  }
+  .frame.mobile{ width:360px; }
+  .frame.desktop{ width:980px; max-width:calc(100vw - 60px); }
+
+  .wf-block{
+    border:1px dashed var(--line); background:var(--box);
+    margin:8px; padding:10px 12px; position:relative;
+  }
+  .wf-block .tag{
+    display:block; font-size:9.5px; text-transform:uppercase; letter-spacing:0.08em;
+    color:#8a8578; font-weight:700; margin-bottom:5px;
+  }
+  .wf-block .placeholder{ font-size:12px; color:#4a4a46; font-style:italic; line-height:1.4; }
+  .wf-block .placeholder small{ display:block; color:var(--muted); font-style:normal; margin-top:3px; }
+
+  .wf-note{
+    background:var(--note); border:1px dashed var(--noteBorder); color:#5a4a2c;
+    font-size:10.5px; line-height:1.5; padding:6px 8px; margin-top:8px;
+  }
+  .wf-note b{ color:#3d3115; }
+
+  .cta-btn{
+    display:inline-block; background:var(--cta); border:1px solid var(--ctaBorder);
+    font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; padding:8px 14px; margin-top:6px;
+  }
+  .cta-btn.secondary{ background:transparent; }
+
+  .nav-block{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border:1px dashed var(--line); background:var(--boxAlt); margin:8px; padding:10px 12px;
+  }
+  .nav-block .word{ font-size:12px; font-weight:700; letter-spacing:0.05em; }
+  .nav-block .links{ font-size:10px; color:var(--muted); display:flex; gap:10px; }
+  .nav-block.mobile-nav .links{ display:none; }
+  .nav-block .ham{ font-size:16px; }
+
+  .hero-block{
+    margin:8px; border:1px dashed var(--line); background:repeating-linear-gradient(45deg,#e2e2dc,#e2e2dc 8px,#ececea 8px,#ececea 16px);
+    padding:26px 16px; text-align:center;
+  }
+  .hero-block .tag{ font-size:9.5px; text-transform:uppercase; letter-spacing:0.08em; color:#75705f; display:block; margin-bottom:10px; }
+  .hero-block .headline{ font-size:20px; font-weight:700; color:#2c2c28; margin:0 0 8px; }
+  .frame.desktop .hero-block .headline{ font-size:30px; }
+  .hero-block .body{ font-size:11.5px; color:#4a4a46; margin:0 0 10px; }
+
+  .grid-cards{ display:grid; gap:10px; margin:8px; }
+  .frame.mobile .grid-cards{ grid-template-columns:1fr; }
+  .frame.desktop .grid-cards.cols-4{ grid-template-columns:repeat(4,1fr); }
+  .frame.desktop .grid-cards.cols-3{ grid-template-columns:repeat(3,1fr); }
+  .card{ border:1px dashed var(--line); background:var(--box); }
+  .card .img{ background:repeating-linear-gradient(45deg,#dad9d3,#dad9d3 7px,#ececea 7px,#ececea 14px); height:90px; display:flex; align-items:center; justify-content:center; font-size:9px; color:#8a8578; }
+  .card .meta{ padding:7px 8px; }
+  .card .meta .t{ font-size:11.5px; font-weight:600; }
+  .card .meta .m{ font-size:9.5px; color:var(--muted); margin-top:2px; }
+
+  .filter-row{ display:flex; gap:6px; margin:0 8px 4px; }
+  .filter-row span{ font-size:9.5px; text-transform:uppercase; letter-spacing:0.05em; border:1px dashed var(--line); padding:5px 9px; color:var(--muted); }
+  .filter-row span.active{ background:var(--boxAlt); color:var(--ink); border-color:var(--ink); }
+
+  .spec-list{ display:grid; grid-template-columns:1fr 1fr; gap:4px 14px; font-size:10.5px; margin-top:8px; }
+  .spec-list div{ display:flex; justify-content:space-between; border-bottom:1px dashed var(--line); padding-bottom:2px; }
+  .spec-list div span:first-child{ color:var(--muted); }
+
+  .quote{ font-style:italic; font-size:13px; margin:10px 0; color:#2c2c28; }
+
+  .form-field{ border-bottom:1px dashed var(--line); background:transparent; padding:8px 2px; margin:6px 8px; }
+  .form-field .flabel{ font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+  .form-field .fval{ font-size:11px; color:#b8b3a6; margin-top:3px; }
+
+  .footer-block{
+    margin:8px; border-top:1px dashed var(--line); padding:10px 4px 4px; font-size:9.5px; color:var(--muted);
+    display:flex; flex-direction:column; gap:6px;
+  }
+  .footer-block .disclaimer{ font-style:italic; }
+
+  .principle-list{ display:flex; flex-direction:column; gap:8px; margin-top:6px; }
+  .frame.desktop .principle-list.row{ flex-direction:row; }
+  .principle-item{ border:1px dashed var(--line); background:var(--boxAlt); padding:8px; flex:1; }
+  .principle-item .plabel{ font-size:9.5px; text-transform:uppercase; color:#8a8578; font-weight:700; }
+  .principle-item .ptext{ font-size:10.5px; color:#4a4a46; font-style:italic; margin-top:4px; }
+
+  .team-row{ display:flex; gap:8px; margin:8px; flex-wrap:wrap; }
+  .team-item{ text-align:center; width:70px; }
+  .team-item .ava{ width:56px; height:56px; border:1px dashed var(--line); background:var(--box); margin:0 auto 4px; }
+  .team-item .name{ font-size:9px; color:var(--muted); }
+
+  .section-divider{ height:1px; }
+
+  footer.page-footer-note{
+    max-width:900px; margin:40px auto 0; padding:16px 20px; font-size:11.5px; color:var(--muted);
+    border-top:1px dashed var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>MERIDIAN — Wireframe testuale, low-fi (Fase 5 · Architettura)</h1>
+  <span class="gate">GATE — in attesa di approvazione, non ancora design finale</span>
+</header>
+
+<div class="intro">
+  Questo è un wireframe <strong>low-fi</strong>: box etichettati, gerarchia e annotazioni CRO —
+  non design visivo. Nessuna palette, font o stile di <code>DESIGN.md</code> è applicato qui
+  di proposito: colori/fonts arriveranno nella fase di build (design-build-agent), dopo
+  approvazione di questa architettura. Copy in inglese come da brief; le etichette di questo
+  wireframe restano in italiano per la revisione interna. Contenuto completo:
+  <code>output/meridian_2026-09-19/brief/architettura_meridian.md</code>.
+</div>
+
+<div class="legend">
+  <span><i class="sw"></i> Blocco/sezione (contenuto previsto)</span>
+  <span><i class="sw note"></i> Annotazione CRO — leva persuasiva, obiezione, social proof</span>
+  <span><i class="sw cta"></i> CTA (bottone/azione)</span>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="active" data-page="home">1. Home</button>
+  <button data-page="projects">2. Projects</button>
+  <button data-page="studio">3. Studio</button>
+  <button data-page="contact">4. Contact</button>
+</div>
+
+<!-- ============================= HOME ============================= -->
+<section class="page active" id="page-home">
+  <h2>Home</h2>
+  <p class="page-sub">Obiettivo: far riconoscere allo scettico "questo studio è serio e fa cose come le mie" in pochi secondi → instradare verso Projects o Contact.</p>
+
+  <div class="viewport-row">
+
+    <div class="viewport-col">
+      <span class="vp-label">Mobile · 360px</span>
+      <div class="frame mobile">
+
+        <div class="nav-block mobile-nav">
+          <span class="word">MERIDIAN</span>
+          <span class="ham">☰ · CTA</span>
+        </div>
+
+        <div class="hero-block">
+          <span class="tag">Hero — above the fold</span>
+          <div class="headline">[Display headline — claim specifico, non tagline generica]</div>
+          <div class="body">[1 riga body — qualifica l'headline]</div>
+          <div class="cta-btn">Request a consultation</div>
+          <div class="wf-note"><b>Leva:</b> regola dei 5 secondi — cosa sei / per chi / cosa faccio ora. Niente claim astratto, niente superlativi. <b>Trust anchor:</b> la foto stessa (no badge/logo, non esistono).</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Selected projects</span>
+          <div class="grid-cards">
+            <div class="card"><div class="img">foto progetto 1</div><div class="meta"><div class="t">[Titolo progetto]</div><div class="m">Residential · [m²] · [location-type]</div></div></div>
+            <div class="card"><div class="img">foto progetto 2</div><div class="meta"><div class="t">[Titolo progetto]</div><div class="m">Commercial · [m²] · [location-type]</div></div></div>
+            <div class="card"><div class="img">foto progetto 3</div><div class="meta"><div class="t">[Titolo progetto]</div><div class="m">Residential · [m²] · [location-type]</div></div></div>
+          </div>
+          <div class="wf-note"><b>Leva:</b> proof point rapido — dimostra tipo/scala. Risponde a obiezione #1 ("gestiscono progetti della mia scala?"), chiave per The Development Lead. <b>Social proof:</b> i progetti stessi (fittizi ma trattati con rigore, disclaimer in footer). <b>CTA:</b> card → Projects (subordinata, link non bottone).</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Approach (3 blocchi — differenziazione dal brief)</span>
+          <div class="principle-list">
+            <div class="principle-item"><div class="plabel">01 — Scope</div><div class="ptext">[Solo residenziale + boutique commerciale, non portfolio-padding]</div></div>
+            <div class="principle-item"><div class="plabel">02 — Processo</div><div class="ptext">[Una conversazione, non un funnel — risponde a obiezione #2]</div></div>
+            <div class="principle-item"><div class="plabel">03 — Prova</div><div class="ptext">[Il lavoro parla, non gli aggettivi]</div></div>
+          </div>
+          <div class="wf-note"><b>Leva:</b> gestione obiezioni anticipata (2 delle 3 obiezioni del brief), prima di Studio/Contact.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">CTA finale</span>
+          <div class="placeholder">[Riga breve, non ripete l'hero]</div>
+          <div class="cta-btn">Request a consultation</div>
+          <div class="placeholder"><small>[Micro-copy: "No pricing required to start."]</small></div>
+          <div class="wf-note"><b>Leva:</b> CTA finale dopo gestione obiezioni. Micro-copy risponde a obiezione #3.</div>
+        </div>
+
+        <div class="footer-block">
+          <span>MERIDIAN · Projects · Studio · Contact</span>
+          <span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="viewport-col">
+      <span class="vp-label">Desktop · 1440px (scalato)</span>
+      <div class="frame desktop">
+
+        <div class="nav-block">
+          <span class="word">MERIDIAN</span>
+          <span class="links">Projects · Studio · Contact</span>
+          <div class="cta-btn">Request a consultation</div>
+        </div>
+
+        <div class="hero-block">
+          <span class="tag">Hero — above the fold — full-bleed photo, overlay scuro piatto</span>
+          <div class="headline">[Display headline — claim specifico sul posizionamento]</div>
+          <div class="body">[1 riga body]</div>
+          <div class="cta-btn">Request a consultation</div>
+          <div class="wf-note"><b>Leva:</b> 5-second rule. <b>No CTA secondaria</b> nell'hero (no "guarda il video").</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Selected projects — grid 4 card</span>
+          <div class="grid-cards cols-4">
+            <div class="card"><div class="img">foto 1</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Residential · [m²]</div></div></div>
+            <div class="card"><div class="img">foto 2</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Commercial · [m²]</div></div></div>
+            <div class="card"><div class="img">foto 3</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Residential · [m²]</div></div></div>
+            <div class="card"><div class="img">foto 4</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Commercial · [m²]</div></div></div>
+          </div>
+          <div class="wf-note"><b>Leva:</b> stessa di mobile — 4 card invece di 3 (più respiro desktop). Hover: immagine scala 1.02 + underline accent sulla meta row (nota per build, non qui).</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Approach — 3 blocchi in riga</span>
+          <div class="principle-list row">
+            <div class="principle-item"><div class="plabel">01 — Scope</div><div class="ptext">[Solo residenziale + boutique commerciale]</div></div>
+            <div class="principle-item"><div class="plabel">02 — Processo</div><div class="ptext">[Una conversazione, non un funnel]</div></div>
+            <div class="principle-item"><div class="plabel">03 — Prova</div><div class="ptext">[Il lavoro parla, non gli aggettivi]</div></div>
+          </div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">CTA finale</span>
+          <div class="placeholder">[Riga breve] &nbsp;·&nbsp; <span class="cta-btn">Request a consultation</span> &nbsp;·&nbsp; <small style="color:var(--muted)">[micro-copy friction-removal]</small></div>
+        </div>
+
+        <div class="footer-block">
+          <span>MERIDIAN &nbsp;&nbsp; Projects · Studio · Contact</span>
+          <span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================= PROJECTS ============================= -->
+<section class="page" id="page-projects">
+  <h2>Projects</h2>
+  <p class="page-sub">Obiettivo: valutare velocemente il fit di tipo/scala (chiave per The Development Lead) e approfondire senza uscire dal flusso.</p>
+
+  <div class="viewport-row">
+
+    <div class="viewport-col">
+      <span class="vp-label">Mobile · 360px</span>
+      <div class="frame mobile">
+
+        <div class="nav-block mobile-nav"><span class="word">MERIDIAN</span><span class="ham">☰ · CTA</span></div>
+
+        <div class="wf-block">
+          <span class="tag">Page intro — above the fold</span>
+          <div class="placeholder">[Headline "Projects" + 1-2 righe body]</div>
+          <div class="filter-row"><span class="active">All</span><span>Residential</span><span>Commercial</span></div>
+          <div class="wf-note"><b>Leva:</b> filtro subito above the fold — evita scroll a vuoto per chi valuta più studi in parallelo.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Grid progetti (4-6 card, 1 col mobile)</span>
+          <div class="grid-cards">
+            <div class="card"><div class="img">foto</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Residential · 340m² · [città]</div></div></div>
+            <div class="card"><div class="img">foto</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Commercial · 180m² · [città]</div></div></div>
+          </div>
+          <div class="wf-note"><b>Leva:</b> proof/fit assessment — risponde a obiezione #1. Click card → apre case-study detail in-page (no nuovo routing).</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Case-study detail (espanso, es. dopo click su card 1)</span>
+          <div class="img" style="height:80px;">foto grande non ritagliata</div>
+          <div class="quote">"[Pull-quote — un dettaglio specifico, non un aggettivo]"</div>
+          <div class="spec-list">
+            <div><span>Material</span><span>[...]</span></div>
+            <div><span>Scale</span><span>[m²]</span></div>
+            <div><span>Location</span><span>[tipo]</span></div>
+            <div><span>Stage</span><span>[completed/in progress]</span></div>
+          </div>
+          <div class="cta-btn secondary">Discuss a project like this →</div>
+          <div class="wf-note"><b>Leva:</b> prova sociale approfondita — sostituisce la testimonianza (impossibile su brand fittizio) con dettaglio tecnico. <b>CTA:</b> micro-CTA testuale subordinato, non un secondo bottone pieno.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">CTA finale</span>
+          <div class="cta-btn">Request a consultation</div>
+        </div>
+
+        <div class="footer-block"><span>MERIDIAN · Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span></div>
+
+      </div>
+    </div>
+
+    <div class="viewport-col">
+      <span class="vp-label">Desktop · 1440px (scalato)</span>
+      <div class="frame desktop">
+
+        <div class="nav-block"><span class="word">MERIDIAN</span><span class="links">Projects · Studio · Contact</span><div class="cta-btn">Request a consultation</div></div>
+
+        <div class="wf-block">
+          <span class="tag">Page intro + filtro — above the fold</span>
+          <div class="placeholder">[Headline "Projects" + 1-2 righe body]</div>
+          <div class="filter-row"><span class="active">All</span><span>Residential</span><span>Commercial</span></div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Grid progetti — 3 col desktop</span>
+          <div class="grid-cards cols-3">
+            <div class="card"><div class="img">foto</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Residential · 340m² · [città]</div></div></div>
+            <div class="card"><div class="img">foto</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Commercial · 180m² · [città]</div></div></div>
+            <div class="card"><div class="img">foto</div><div class="meta"><div class="t">[Titolo]</div><div class="m">Residential · 210m² · [città]</div></div></div>
+          </div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Case-study detail (espanso sotto la grid)</span>
+          <div class="img" style="height:130px;">foto grande non ritagliata</div>
+          <div class="quote">"[Pull-quote — un dettaglio specifico che prova il punto]"</div>
+          <div class="spec-list">
+            <div><span>Material</span><span>[...]</span></div>
+            <div><span>Scale</span><span>[m²]</span></div>
+            <div><span>Location</span><span>[tipo]</span></div>
+            <div><span>Stage</span><span>[completed/in progress]</span></div>
+          </div>
+          <div class="cta-btn secondary">Discuss a project like this →</div>
+        </div>
+
+        <div class="wf-block"><span class="tag">CTA finale</span><div class="cta-btn">Request a consultation</div></div>
+
+        <div class="footer-block"><span>MERIDIAN &nbsp;&nbsp; Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================= STUDIO ============================= -->
+<section class="page" id="page-studio">
+  <h2>Studio</h2>
+  <p class="page-sub">Obiettivo: costruire fiducia sul processo, rispondere esplicitamente a "sarò trattato con rigore anche se piccolo?" prima del form.</p>
+
+  <div class="viewport-row">
+
+    <div class="viewport-col">
+      <span class="vp-label">Mobile · 360px</span>
+      <div class="frame mobile">
+
+        <div class="nav-block mobile-nav"><span class="word">MERIDIAN</span><span class="ham">☰ · CTA</span></div>
+
+        <div class="wf-block">
+          <span class="tag">Philosophy statement — above the fold</span>
+          <div class="placeholder">[Headline + hook concreto (fatto/immagine, non domanda retorica) + 1-2 paragrafi brevi, voce "we"]</div>
+          <div class="wf-note"><b>Leva:</b> calma autorità, no claim astratto. Nessun CTA qui — pura costruzione di fiducia.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Principi/approccio (3-5 blocchi)</span>
+          <div class="principle-list">
+            <div class="principle-item"><div class="plabel">01</div><div class="ptext">["We start with the site, not the style."]</div></div>
+            <div class="principle-item"><div class="plabel">02</div><div class="ptext">[scelta materiali, non default]</div></div>
+            <div class="principle-item"><div class="plabel">03</div><div class="ptext">[stesso rigore a ogni scala — risponde a obiezione #2]</div></div>
+          </div>
+          <div class="wf-note"><b>Leva:</b> almeno un principio indirizza senza ambiguità l'obiezione "sarò un lavoretto minore?"</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Team — OPZIONALE, non bloccante</span>
+          <div class="team-row">
+            <div class="team-item"><div class="ava"></div><div class="name">[Nome, ruolo]</div></div>
+            <div class="team-item"><div class="ava"></div><div class="name">[Nome, ruolo]</div></div>
+          </div>
+          <div class="wf-note"><b>Nota:</b> ritratti desaturati verso palette dark, mai grid avatar stock. Modulo omettibile in build se manca materiale coerente.</div>
+        </div>
+
+        <div class="wf-block"><span class="tag">CTA finale</span><div class="cta-btn">Request a consultation</div></div>
+
+        <div class="footer-block"><span>MERIDIAN · Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span></div>
+
+      </div>
+    </div>
+
+    <div class="viewport-col">
+      <span class="vp-label">Desktop · 1440px (scalato)</span>
+      <div class="frame desktop">
+
+        <div class="nav-block"><span class="word">MERIDIAN</span><span class="links">Projects · Studio · Contact</span><div class="cta-btn">Request a consultation</div></div>
+
+        <div class="wf-block">
+          <span class="tag">Philosophy statement — above the fold, 2 colonne (testo + immagine atmosferica)</span>
+          <div class="placeholder">[Headline + hook concreto + 1-2 paragrafi]</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Principi/approccio — 3-5 blocchi in riga</span>
+          <div class="principle-list row">
+            <div class="principle-item"><div class="plabel">01</div><div class="ptext">["We start with the site, not the style."]</div></div>
+            <div class="principle-item"><div class="plabel">02</div><div class="ptext">[scelta materiali]</div></div>
+            <div class="principle-item"><div class="plabel">03</div><div class="ptext">[stesso rigore a ogni scala]</div></div>
+          </div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Team — OPZIONALE</span>
+          <div class="team-row">
+            <div class="team-item"><div class="ava"></div><div class="name">[Nome, ruolo]</div></div>
+            <div class="team-item"><div class="ava"></div><div class="name">[Nome, ruolo]</div></div>
+            <div class="team-item"><div class="ava"></div><div class="name">[Nome, ruolo]</div></div>
+          </div>
+        </div>
+
+        <div class="wf-block"><span class="tag">CTA finale</span><div class="cta-btn">Request a consultation</div></div>
+
+        <div class="footer-block"><span>MERIDIAN &nbsp;&nbsp; Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================= CONTACT ============================= -->
+<section class="page" id="page-contact">
+  <h2>Contact</h2>
+  <p class="page-sub">Unico gate di conversione del sito. Obiettivo: massimizzare il submit riducendo attrito e ansia ("vale la pena una call senza vedere un prezzo?").</p>
+
+  <div class="viewport-row">
+
+    <div class="viewport-col">
+      <span class="vp-label">Mobile · 360px</span>
+      <div class="frame mobile">
+
+        <div class="nav-block mobile-nav"><span class="word">MERIDIAN</span><span class="ham">☰</span></div>
+
+        <div class="wf-block">
+          <span class="tag">Intro — above the fold</span>
+          <div class="placeholder">[Headline "Request a consultation" + 1-2 righe: cosa succede dopo]</div>
+          <div class="wf-note"><b>Leva:</b> inquadra il form come primo passo a basso impegno, non richiesta di preventivo → risponde a obiezione #3.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Form — single column</span>
+          <div class="form-field"><div class="flabel">Name</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Project type (select: Residential / Commercial)</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Location</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Message</div><div class="fval">___________________</div></div>
+          <div class="cta-btn" style="margin:10px 8px;">Request a consultation</div>
+          <div class="wf-note"><b>Nota CRO:</b> 4 campi — deroga motivata alla regola "max 3 top-of-funnel" (00_cro_principles §8/9): questa è l'unica pagina bottom-of-funnel del sito, "Project type" è select non testo libero. Candidato a diventare opzionale se si vuole ridurre: <b>Location</b>.</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Stato post-submit (sostituisce il form)</span>
+          <div class="placeholder">"We'll be in touch within a few days."</div>
+          <div class="wf-note">Nessun modal, nessuna checkmark animata, nessun coriandolo (DESIGN.md).</div>
+        </div>
+
+        <div class="footer-block"><span>MERIDIAN · Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study.</span></div>
+
+      </div>
+    </div>
+
+    <div class="viewport-col">
+      <span class="vp-label">Desktop · 1440px (scalato)</span>
+      <div class="frame desktop">
+
+        <div class="nav-block"><span class="word">MERIDIAN</span><span class="links">Projects · Studio · Contact</span><div class="cta-btn secondary">Request a consultation</div></div>
+
+        <div class="wf-block">
+          <span class="tag">Intro — above the fold</span>
+          <div class="placeholder">[Headline "Request a consultation" + 1-2 righe: cosa succede dopo]</div>
+        </div>
+
+        <div class="wf-block" style="max-width:520px;">
+          <span class="tag">Form — single column anche su desktop (mai 2 colonne dense — DESIGN.md)</span>
+          <div class="form-field"><div class="flabel">Name</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Project type (select)</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Location</div><div class="fval">___________________</div></div>
+          <div class="form-field"><div class="flabel">Message</div><div class="fval">___________________</div></div>
+          <div class="cta-btn" style="margin:10px 8px;">Request a consultation</div>
+        </div>
+
+        <div class="wf-block">
+          <span class="tag">Stato post-submit</span>
+          <div class="placeholder">"We'll be in touch within a few days."</div>
+        </div>
+
+        <div class="footer-block"><span>MERIDIAN &nbsp;&nbsp; Projects · Studio · Contact</span><span class="disclaimer">Fictional studio — front-end/design portfolio case study. Nessun link social/newsletter, nessuna distrazione prima del submit.</span></div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="page-footer-note">
+  ⟦GATE⟧ Wireframe low-fi — architettura e gerarchia, non design finale. Approvazione richiesta
+  prima di procedere a <code>/copy</code> (fase 6) e <code>/build</code> (fase 7). Dettaglio
+  completo per sezione: <code>output/meridian_2026-09-19/brief/architettura_meridian.md</code>.
+</footer>
+
+<script>
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-page]');
+    if(!btn) return;
+    document.querySelectorAll('#tabs button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var target = btn.getAttribute('data-page');
+    document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+    document.getElementById('page-' + target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects - Meridian</title>
+<meta name="description" content="Six projects, two kinds of work: private homes and boutique commercial or hospitality spaces. Filter by type, or scroll through the full set.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="wordmark">Meridian</a>
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+        <li><a href="studio.html" class="nav-link">Studio</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="contact.html" class="btn btn-secondary nav-cta">Request a consultation</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <button class="mobile-menu-close" id="menu-close" type="button" aria-label="Close menu">&times;</button>
+  <nav aria-label="Mobile">
+    <ul>
+      <li><a href="projects.html" class="nav-link is-active" aria-current="page">Projects</a></li>
+      <li><a href="studio.html" class="nav-link">Studio</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+  </nav>
+  <a href="contact.html" class="btn btn-primary">Request a consultation</a>
+</div>
+
+<main id="main">
+
+  <!-- Page intro -->
+  <section class="section section-tight" style="padding-top:calc(var(--space-lg) + 24px);">
+    <div class="wrap">
+      <div class="section-header" data-reveal>
+        <h1 class="type-headline">Projects</h1>
+        <p class="type-body measure" style="margin-top:16px;">Six projects, two kinds of work: private homes and boutique commercial or hospitality spaces. Filter by type, or scroll through the full set.</p>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter projects by type" data-reveal>
+        <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-tab" data-filter="residential" aria-pressed="false">Residential</button>
+        <button type="button" class="filter-tab" data-filter="commercial" aria-pressed="false">Commercial</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project grid -->
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="project-grid cols-3" data-reveal-group>
+
+        <a class="project-card" href="#solberg-residence-detail" id="solberg-residence" data-project-type="residential" data-reveal-item>
+          <div class="project-card-media media-placeholder media-placeholder--1">
+            <img src="images/7031604.jpg" alt="Courtyard of a modern residence with glass walls" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="project-card-index">01</span>
+          <h2 class="project-card-title">Solberg Residence</h2>
+          <span class="project-card-meta">Residential &middot; 340m&sup2; &middot; Oslo, Norway &middot; 2024</span>
+          <span class="project-card-link">View project</span>
+        </a>
+
+        <article class="project-card project-card--static" id="courtyard-house" data-project-type="residential" data-reveal-item>
+          <div class="project-card-media media-placeholder media-placeholder--3">
+            <img src="images/7031608.jpg" alt="Courtyard of a modern residential house" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="project-card-index">02</span>
+          <h2 class="project-card-title">The Courtyard House</h2>
+          <span class="project-card-meta">Residential &middot; 210m&sup2; &middot; Porto, Portugal &middot; 2023</span>
+        </article>
+
+        <article class="project-card" id="pinewood-retreat-card" data-project-type="residential" data-reveal-item>
+          <a href="#pinewood-retreat-detail" style="display:block;">
+            <div class="project-card-media media-placeholder media-placeholder--5">
+              <img src="images/9209878.jpg" alt="Modern cabin retreat among tall pine trees" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <span class="project-card-index">03</span>
+            <h2 class="project-card-title">Pinewood Retreat</h2>
+            <span class="project-card-meta">Residential &middot; 265m&sup2; &middot; Lake Como, Italy &middot; 2025</span>
+            <span class="project-card-link">View project</span>
+          </a>
+        </article>
+
+        <a class="project-card" href="#kanal-hotel-detail" id="kanal-hotel" data-project-type="commercial" data-reveal-item>
+          <div class="project-card-media media-placeholder media-placeholder--2">
+            <img src="images/31080809.jpg" alt="Elegant hotel lobby with warm, low ambient lighting" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="project-card-index">04</span>
+          <h2 class="project-card-title">Kanal Hotel</h2>
+          <span class="project-card-meta">Commercial &middot; 1,450m&sup2; &middot; Copenhagen, Denmark &middot; 2024</span>
+          <span class="project-card-link">View project</span>
+        </a>
+
+        <article class="project-card project-card--static" id="mere-coffee-roastery" data-project-type="commercial" data-reveal-item>
+          <div class="project-card-media media-placeholder media-placeholder--4">
+            <img src="images/18169186.jpg" alt="Dark, warm cafe interior with rustic seating" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="project-card-index">05</span>
+          <h2 class="project-card-title">Mere Coffee Roastery</h2>
+          <span class="project-card-meta">Commercial &middot; 180m&sup2; &middot; Bristol, United Kingdom &middot; 2022</span>
+        </article>
+
+        <article class="project-card project-card--static" id="aldgate-wine-bar" data-project-type="commercial" data-reveal-item>
+          <div class="project-card-media media-placeholder media-placeholder--6">
+            <img src="images/5490965.jpg" alt="Stylish, dimly lit bar interior" loading="lazy" onerror="this.style.display='none'">
+          </div>
+          <span class="project-card-index">06</span>
+          <h2 class="project-card-title">Aldgate Wine Bar</h2>
+          <span class="project-card-meta">Commercial &middot; 95m&sup2; &middot; London, United Kingdom &middot; 2023</span>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Case-study detail -->
+  <section class="section section-tight">
+    <div class="wrap">
+
+      <article class="case-study" id="solberg-residence-detail" data-reveal>
+        <div class="case-study-media media-placeholder media-placeholder--1">
+          <img src="images/7031604.jpg" alt="Courtyard of the Solberg Residence, glass walls facing the garden" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <span class="type-label">Solberg Residence &middot; Residential &middot; 340m&sup2; &middot; Oslo, Norway &middot; 2024</span>
+        <p class="type-quote case-study-quote" style="margin-top:16px;">"The living room ceiling drops to 2.1 meters at the window. Low enough that the fjord fills the glass before the sky does."</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">Material</span><span class="spec-value">Oiled oak, blackened steel</span></div>
+          <div class="spec-item"><span class="spec-label">Scale</span><span class="spec-value">340m&sup2;, four-bedroom renovation</span></div>
+          <div class="spec-item"><span class="spec-label">Location</span><span class="spec-value">Coastal hillside plot, Oslo</span></div>
+          <div class="spec-item"><span class="spec-label">Stage</span><span class="spec-value">Completed, 2024</span></div>
+        </div>
+        <a href="contact.html" class="text-link">Discuss a project like this &rarr;</a>
+      </article>
+
+      <article class="case-study" id="kanal-hotel-detail" data-reveal>
+        <div class="case-study-media media-placeholder media-placeholder--2">
+          <img src="images/31080809.jpg" alt="Kanal Hotel lobby, warm low ambient lighting" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <span class="type-label">Kanal Hotel &middot; Commercial &middot; 1,450m&sup2; &middot; Copenhagen, Denmark &middot; 2024</span>
+        <p class="type-quote case-study-quote" style="margin-top:16px;">"Twenty-two rooms, and no two look at the canal the same way."</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">Material</span><span class="spec-value">Reclaimed brick, brushed brass, terrazzo</span></div>
+          <div class="spec-item"><span class="spec-label">Scale</span><span class="spec-value">1,450m&sup2;, 22 rooms</span></div>
+          <div class="spec-item"><span class="spec-label">Location</span><span class="spec-value">Christianshavn canal frontage, Copenhagen</span></div>
+          <div class="spec-item"><span class="spec-label">Stage</span><span class="spec-value">Completed, 2024</span></div>
+        </div>
+        <a href="contact.html" class="text-link">Discuss a project like this &rarr;</a>
+      </article>
+
+      <article class="case-study" id="pinewood-retreat-detail" data-reveal>
+        <div class="case-study-media media-placeholder media-placeholder--5">
+          <img src="images/9209878.jpg" alt="Pinewood Retreat cabin among tall pine trees" loading="lazy" onerror="this.style.display='none'">
+        </div>
+        <span class="type-label">Pinewood Retreat &middot; Residential &middot; 265m&sup2; &middot; Lake Como, Italy &middot; 2025</span>
+        <p class="type-quote case-study-quote" style="margin-top:16px;">"The pool sits where the old tennis court used to be. Under the water, on a clear day, you can still see the baseline."</p>
+        <div class="spec-list">
+          <div class="spec-item"><span class="spec-label">Material</span><span class="spec-value">Local stone, blackened larch cladding</span></div>
+          <div class="spec-item"><span class="spec-label">Scale</span><span class="spec-value">265m&sup2;, main house and pool pavilion</span></div>
+          <div class="spec-item"><span class="spec-label">Location</span><span class="spec-value">Lakeside slope, Lake Como</span></div>
+          <div class="spec-item"><span class="spec-label">Stage</span><span class="spec-value">In construction, expected 2026</span></div>
+        </div>
+        <a href="contact.html" class="text-link">Discuss a project like this &rarr;</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CTA finale -->
+  <section class="section section-tight">
+    <div class="wrap">
+      <div class="cta-final" data-reveal>
+        <div class="cta-final-copy">
+          <p class="type-headline">Found a project close to what you have in mind? The next step is a direct conversation about your site.</p>
+        </div>
+        <div class="cta-final-actions">
+          <a href="contact.html" class="btn btn-primary">Request a consultation</a>
+          <span class="cta-final-micro">The first conversation is free. No pricing required to start.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <a href="index.html" class="wordmark">Meridian</a>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="studio.html">Studio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-disclaimer">Fictional studio. A front-end and design portfolio case study.</p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="script.js"></script>
+</body>
+</html>

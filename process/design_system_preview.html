@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Meridian — Design System Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --background:#0B0B0A;
+    --surface:#141311;
+    --surface-elevated:#1D1B17;
+    --border:#2A2724;
+    --primary:#F2EFEA;
+    --text:#F2EFEA;
+    --text-muted:#A39A8E;
+    --accent:#B08552;
+    --font-display:'Fraunces', serif;
+    --font-body:'Work Sans', sans-serif;
+    --duration-subtle:350ms;
+    --duration-standard:550ms;
+    --ease-subtle:cubic-bezier(.33,1,.68,1);
+    --radius-sm:2px;
+    --radius-md:4px;
+    --radius-lg:6px;
+    --space-sm:8px;
+    --space-md:24px;
+    --space-lg:64px;
+    --space-xl:128px;
+  }
+
+  *{box-sizing:border-box;}
+  html{background:var(--background);}
+  body{
+    margin:0;
+    background:var(--background);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---- top nav mock ---- */
+  nav.mock{
+    position:sticky;top:0;z-index:10;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 24px;
+    background:rgba(11,11,10,0.85);
+    backdrop-filter:none;
+    border-bottom:1px solid transparent;
+  }
+  nav.mock .word{font-family:var(--font-display);font-size:20px;font-weight:500;letter-spacing:.01em;}
+  nav.mock ul{list-style:none;display:flex;gap:32px;margin:0;padding:0;}
+  nav.mock a{
+    font-family:var(--font-body);font-size:13px;font-weight:500;
+    letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--text-muted);
+    padding-bottom:4px;border-bottom:1px solid transparent;
+    transition:color var(--duration-subtle) var(--ease-subtle), border-color var(--duration-subtle) var(--ease-subtle);
+  }
+  nav.mock a.active, nav.mock a:hover{color:var(--text);border-bottom-color:var(--accent);}
+  nav.mock .cta{display:none;}
+  @media(min-width:640px){nav.mock .cta{display:inline-flex;}}
+
+  header.intro{padding:96px 24px 48px;}
+  header.intro h1{
+    font-family:var(--font-display);font-weight:400;font-size:clamp(2rem,5vw,3rem);
+    line-height:1.1;letter-spacing:-0.01em;margin:0 0 16px;max-width:20ch;
+  }
+  header.intro p{color:var(--text-muted);max-width:60ch;margin:0;font-size:17px;}
+
+  section{padding:64px 24px;}
+  section h2.section-title{
+    font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--text-muted);margin:0 0 32px;
+  }
+
+  /* ---- color swatches ---- */
+  .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;}
+  .swatch{background:var(--surface);border-radius:var(--radius-md);overflow:hidden;}
+  .swatch .fill{height:88px;}
+  .swatch .meta{padding:12px 14px;}
+  .swatch .name{font-size:13px;font-weight:500;}
+  .swatch .hex{font-size:12px;color:var(--text-muted);margin-top:2px;}
+  .swatch .contrast{font-size:11px;color:var(--text-muted);margin-top:6px;letter-spacing:.02em;}
+
+  /* ---- type scale ---- */
+  .type-row{border-top:1px solid var(--border);padding:28px 0;}
+  .type-row:first-of-type{border-top:none;}
+  .type-row .label{font-size:12px;color:var(--text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+  .display-sample{font-family:var(--font-display);font-weight:400;font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.05;letter-spacing:-0.01em;margin:0;}
+  .headline-sample{font-family:var(--font-display);font-weight:400;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.15;margin:0;}
+  .title-sample{font-family:var(--font-display);font-weight:500;font-size:1.5rem;line-height:1.25;margin:0;}
+  .body-sample{font-family:var(--font-body);font-weight:400;font-size:1.0625rem;line-height:1.6;max-width:60ch;margin:0;color:var(--text);}
+  .quote-sample{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.5rem;line-height:1.35;max-width:32ch;margin:0;color:var(--text);}
+  .label-sample{font-family:var(--font-body);font-weight:500;font-size:.8125rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);}
+
+  /* ---- components ---- */
+  .row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+  .btn{
+    font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+    padding:14px 28px;border-radius:var(--radius-sm);cursor:pointer;border:1px solid transparent;
+    transition:background var(--duration-subtle) var(--ease-subtle), border-color var(--duration-subtle) var(--ease-subtle), color var(--duration-subtle) var(--ease-subtle);
+  }
+  .btn-primary{background:var(--primary);color:#14120F;}
+  .btn-primary:hover{background:#E4DFD5;}
+  .btn-secondary{background:transparent;color:var(--text);border-color:rgba(242,239,234,0.24);}
+  .btn-secondary:hover{background:var(--surface-elevated);border-color:var(--primary);}
+
+  .field{max-width:420px;}
+  .field label{display:block;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;}
+  .field input{
+    width:100%;background:var(--surface);color:var(--text);border:none;border-bottom:1px solid var(--border);
+    padding:12px 4px;font-family:var(--font-body);font-size:16px;border-radius:var(--radius-sm) var(--radius-sm) 0 0;
+    outline:none;transition:border-color var(--duration-subtle) var(--ease-subtle);
+  }
+  .field input:focus{border-bottom:2px solid var(--accent);}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px;}
+  .card{cursor:pointer;}
+  .card .img{
+    aspect-ratio:4/3;border-radius:var(--radius-md);
+    background:linear-gradient(160deg,#20201d,#141311 65%);
+    display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:12px;
+    transition:transform var(--duration-subtle) var(--ease-subtle);
+    overflow:hidden;
+  }
+  .card:hover .img{transform:scale(1.02);}
+  .card .title{font-family:var(--font-display);font-size:1.25rem;font-weight:500;margin:16px 0 6px;}
+  .card .meta{font-size:12px;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid transparent;display:inline-block;transition:border-color var(--duration-subtle) var(--ease-subtle);}
+  .card:hover .meta{border-bottom-color:var(--accent);}
+
+  footer{padding:64px 24px 96px;color:var(--text-muted);font-size:13px;border-top:1px solid var(--border);margin-top:32px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="mock">
+  <span class="word">Meridian</span>
+  <ul>
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Studio</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="cta btn btn-secondary" style="padding:10px 20px;">Request a consultation</span>
+</nav>
+
+<header class="intro">
+  <h1>Design System — Meridian</h1>
+  <p>Dark-by-default editorial system. Warm near-black surface scale, Fraunces / Work Sans pairing, one restrained brass accent, motion that only reveals. This page is a static reference for the tokens in <code>design_system.md</code> — not a page template.</p>
+</header>
+
+<section>
+  <h2 class="section-title">01 — Colors</h2>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="fill" style="background:#0B0B0A;"></div>
+      <div class="meta"><div class="name">background</div><div class="hex">#0B0B0A</div><div class="contrast">canvas</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#141311;"></div>
+      <div class="meta"><div class="name">surface</div><div class="hex">#141311</div><div class="contrast">cards, fields</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#1D1B17;"></div>
+      <div class="meta"><div class="name">surfaceElevated</div><div class="hex">#1D1B17</div><div class="contrast">nav, dropdown</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#2A2724;"></div>
+      <div class="meta"><div class="name">border</div><div class="hex">#2A2724</div><div class="contrast">hairline only</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#F2EFEA;"></div>
+      <div class="meta"><div class="name">primary / text</div><div class="hex">#F2EFEA</div><div class="contrast">17.2 : 1 on bg</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#A39A8E;"></div>
+      <div class="meta"><div class="name">textMuted</div><div class="hex">#A39A8E</div><div class="contrast">7.1 : 1 on bg</div></div>
+    </div>
+    <div class="swatch">
+      <div class="fill" style="background:#B08552;"></div>
+      <div class="meta"><div class="name">accent</div><div class="hex">#B08552</div><div class="contrast">5.9 : 1 on bg</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">02 — Typography</h2>
+
+  <div class="type-row">
+    <div class="label">Display · Fraunces 400 · clamp(2.75rem, 6vw, 5.5rem)</div>
+    <p class="display-sample">We start with the site, not the style.</p>
+  </div>
+
+  <div class="type-row">
+    <div class="label">Headline · Fraunces 400 · clamp(1.75rem, 3.5vw, 3rem)</div>
+    <p class="headline-sample">Selected work, 2019–2025</p>
+  </div>
+
+  <div class="type-row">
+    <div class="label">Title · Fraunces 500 · 1.5rem</div>
+    <p class="title-sample">Birchwood Residence</p>
+  </div>
+
+  <div class="type-row">
+    <div class="label">Pull-quote · Fraunces italic 400 · 1.5rem</div>
+    <p class="quote-sample">"Designed to be lived in, not photographed."</p>
+  </div>
+
+  <div class="type-row">
+    <div class="label">Body · Work Sans 400 · 1.0625rem / 1.6</div>
+    <p class="body-sample">A 340m² renovation on a sloped coastal site, completed in eleven months. The brief called for a single-material palette — white oak, poured concrete, and blackened steel — used consistently from the entry through the lower-level studio.</p>
+  </div>
+
+  <div class="type-row">
+    <div class="label">Label · Work Sans 500 · 0.8125rem · tracking 0.08em</div>
+    <p class="label-sample">Residential · 340M² · Coastal Site · 2024</p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">03 — Components</h2>
+
+  <div class="row" style="margin-bottom:48px;">
+    <button class="btn btn-primary">Request a consultation</button>
+    <button class="btn btn-secondary">View projects</button>
+  </div>
+
+  <div class="field" style="margin-bottom:56px;">
+    <label for="name">Name</label>
+    <input id="name" type="text" placeholder="" />
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="img">project photograph</div>
+      <div class="title">Birchwood Residence</div>
+      <span class="meta">Residential · Oslo · 2024</span>
+    </div>
+    <div class="card">
+      <div class="img">project photograph</div>
+      <div class="title">Anchor House Extension</div>
+      <span class="meta">Residential · Bristol · 2023</span>
+    </div>
+    <div class="card">
+      <div class="img">project photograph</div>
+      <div class="title">Quay Street Studio</div>
+      <span class="meta">Boutique Commercial · Leith · 2025</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Meridian — design system preview · generated for approval, fase 4 (/brand-dna) · palette and type verified against WCAG AA before use.
+</footer>
+
+</body>
+</html>
